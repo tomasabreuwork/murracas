@@ -153,7 +153,7 @@ export default function Hero() {
         </span>
       </button>
 
-      <p className="absolute bottom-7 right-5 z-10 hidden text-[0.65rem] uppercase tracking-[0.2em] text-wheat/40 md:block lg:right-12">
+      <p className="absolute right-5 top-24 z-10 hidden text-[0.65rem] uppercase tracking-[0.2em] text-wheat/40 md:block lg:right-12">
         Imagem ilustrativa
       </p>
     </section>

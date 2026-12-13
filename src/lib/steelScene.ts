@@ -138,7 +138,7 @@ export function createSteelScene(canvas: HTMLCanvasElement, opts: { lowPower: bo
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     // afastar a câmara em ecrãs estreitos para a peça caber
-    camera.position.z = w / h < 0.8 ? 12.5 : 7.2;
+    camera.position.z = w / h < 0.8 ? 16 : 7.2;
     camera.position.y = w / h < 0.8 ? -0.4 : 0.2;
     camera.updateProjectionMatrix();
   };

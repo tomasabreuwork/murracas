@@ -53,7 +53,7 @@ export const viewport: Viewport = {
 // Corre antes da pintura: ativa os estados iniciais das animações só
 // quando há JS e o utilizador não pediu menos movimento. Se algo falhar,
 // ao fim de 4 s o conteúdo é mostrado na mesma.
-const motionScript = `(function(){try{var d=document.documentElement;if(matchMedia('(prefers-reduced-motion: no-preference)').matches){d.classList.add('motion-ok');setTimeout(function(){if(!d.classList.contains('motion-ready'))d.classList.remove('motion-ok')},4000)}}catch(e){}})();`;
+const motionScript = `(function(){try{if('scrollRestoration' in history)history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);window.scrollTo(0,0);var d=document.documentElement;if(matchMedia('(prefers-reduced-motion: no-preference)').matches){d.classList.add('motion-ok');setTimeout(function(){if(!d.classList.contains('motion-ready'))d.classList.remove('motion-ok')},4000)}}catch(e){}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

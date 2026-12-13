@@ -115,7 +115,7 @@ export default function Materials() {
         </div>
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_65%_55%,transparent_20%,var(--color-charcoal)_75%)]" />
 
-        <div className="relative z-10 mx-auto flex w-full max-w-[1600px] flex-1 flex-col justify-between px-5 pb-8 pt-24 sm:px-8 lg:justify-center lg:px-12 lg:pt-20">
+        <div className="relative z-10 mx-auto flex w-full max-w-[1600px] flex-1 flex-col justify-between px-5 pb-24 pt-24 sm:px-8 lg:justify-center lg:pb-8 lg:px-12 lg:pt-20">
           <div className="max-w-xl">
             <h2 id="materiais-titulo" className="display text-[clamp(2.4rem,7.5vw,5.4rem)]">
               {materials.title}

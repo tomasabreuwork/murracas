@@ -1,7 +1,7 @@
 "use client";
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import { portfolio } from "@/content/site";
-import { gsap, Flip, MOTION_OK } from "@/lib/gsap";
+import { gsap, MOTION_OK } from "@/lib/gsap";
 import Picture from "./Picture";
 import Lightbox from "./Lightbox";
 
@@ -18,44 +18,66 @@ export default function Portfolio() {
   const [filter, setFilter] = useState<Filter>("todos");
   const [open, setOpen] = useState<number | null>(null);
   const grid = useRef<HTMLUListElement>(null);
-  const flipState = useRef<Flip.FlipState | null>(null);
+  const busy = useRef(false);
+  const queued = useRef<Filter | null>(null);
+  const prevHeight = useRef<number | null>(null);
 
   const items = portfolio.items.filter((it) => filter === "todos" || it.category === filter);
   const label = (id: string) => portfolio.categories.find((c) => c.id === id)?.label ?? id;
+  const filtered = filter !== "todos";
 
+  /**
+   * Transição entre filtros: os cartões atuais desaparecem, a grelha troca,
+   * a altura acompanha suavemente e os novos cartões entram em sequência.
+   * Cliques durante a transição ficam em fila (só conta o último).
+   */
   const choose = (f: Filter) => {
-    if (f === filter) return;
-    if (grid.current && window.matchMedia(MOTION_OK).matches) {
-      flipState.current = Flip.getState(grid.current.querySelectorAll("li"));
+    const ul = grid.current;
+    if (busy.current) {
+      queued.current = f;
+      return;
     }
-    setFilter(f);
+    if (f === filter) return;
+    if (!ul || !window.matchMedia(MOTION_OK).matches) {
+      setFilter(f);
+      return;
+    }
+    busy.current = true;
+    prevHeight.current = ul.offsetHeight;
+    ul.style.height = `${prevHeight.current}px`;
+    ul.style.overflow = "hidden";
+    gsap.to(ul.children, {
+      opacity: 0,
+      y: 16,
+      duration: 0.3,
+      stagger: 0.02,
+      ease: "power2.in",
+      onComplete: () => setFilter(f),
+    });
   };
 
-  // Animação FLIP entre filtros
   useLayoutEffect(() => {
-    if (!flipState.current || !grid.current) return;
-    Flip.from(flipState.current, {
-      targets: grid.current.querySelectorAll("li"),
-      duration: 0.9,
-      ease: "expo.inOut",
-      absolute: true,
-      nested: true,
-      onEnter: (els) => gsap.fromTo(els, { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.8, delay: 0.2 }),
-      onLeave: (els) => gsap.to(els, { opacity: 0, scale: 0.92, duration: 0.5 }),
-    });
-    flipState.current = null;
+    const ul = grid.current;
+    if (!ul || prevHeight.current === null) return;
+    const from = prevHeight.current;
+    prevHeight.current = null;
+    ul.style.height = "auto";
+    const to = ul.offsetHeight;
+    const done = () => {
+      busy.current = false;
+      ul.style.overflow = "";
+      const next = queued.current;
+      queued.current = null;
+      if (next && next !== filter) choose(next);
+    };
+    gsap.fromTo(ul, { height: from }, { height: to, duration: 0.6, ease: "expo.out", clearProps: "height" });
+    gsap.fromTo(
+      ul.children,
+      { opacity: 0, y: 24 },
+      { opacity: 1, y: 0, duration: 0.7, stagger: 0.06, ease: "expo.out", clearProps: "transform,opacity", onComplete: done },
+    );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [filter]);
-
-  // Zoom subtil com o scroll
-  useEffect(() => {
-    const mm = gsap.matchMedia();
-    mm.add(MOTION_OK, () => {
-      grid.current!.querySelectorAll<HTMLElement>(".pf-img").forEach((img) => {
-        gsap.fromTo(img, { scale: 1.15 }, { scale: 1, ease: "none", scrollTrigger: { trigger: img, start: "top bottom", end: "center center", scrub: true } });
-      });
-    });
-    return () => mm.revert();
-  }, []);
 
   const close = useCallback(() => setOpen(null), []);
 
@@ -97,11 +119,16 @@ export default function Portfolio() {
           {items.length} trabalhos visíveis
         </p>
 
-        <ul ref={grid} className="mt-14 grid grid-flow-dense auto-rows-[13rem] grid-cols-2 gap-3 sm:auto-rows-[16rem] sm:gap-4 lg:mt-20 lg:auto-rows-[19rem] lg:grid-cols-4 lg:gap-5">
+        <ul
+          ref={grid}
+          className={`mt-14 grid grid-flow-dense grid-cols-2 gap-3 sm:gap-4 lg:mt-20 lg:gap-5 ${
+            filtered ? "auto-rows-[18rem] sm:auto-rows-[24rem] lg:auto-rows-[32rem] lg:grid-cols-3" : "auto-rows-[13rem] sm:auto-rows-[16rem] lg:auto-rows-[19rem] lg:grid-cols-4"
+          }`}
+        >
           {items.map((it) => {
             const index = portfolio.items.indexOf(it);
             return (
-              <li key={it.image} data-flip-id={it.image} className={`${span[it.layout]} relative`}>
+              <li key={it.image} className={`${filtered ? "" : span[it.layout]} relative`}>
                 <button
                   type="button"
                   onClick={() => setOpen(index)}
@@ -109,7 +136,7 @@ export default function Portfolio() {
                   className="group relative block h-full w-full overflow-hidden bg-ink text-left"
                   aria-label={`Ampliar: ${it.title}`}
                 >
-                  <div className="pf-img absolute inset-0">
+                  <div className="absolute inset-0">
                     <Picture
                       name={it.image}
                       alt={it.alt}

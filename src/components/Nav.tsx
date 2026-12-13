@@ -92,7 +92,6 @@ export default function Nav() {
     setOpen(false);
     // espera o fecho do menu para não "saltar"
     requestAnimationFrame(() => scrollToTarget(href));
-    history.replaceState(null, "", href);
   };
 
   return (

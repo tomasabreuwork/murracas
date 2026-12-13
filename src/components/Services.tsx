@@ -36,7 +36,6 @@ function requestQuote(id: string) {
 export default function Services() {
   const root = useRef<HTMLElement>(null);
   const rail = useRef<HTMLUListElement>(null);
-  const [slideIdx, setSlideIdx] = useState(0);
   const [railP, setRailP] = useState(0);
 
   // Indicador do carrossel (só relevante abaixo de lg)
@@ -47,7 +46,6 @@ export default function Services() {
       if (max <= 0) return;
       const p = r.scrollLeft / max;
       setRailP(p);
-      setSlideIdx(Math.round(p * (services.items.length - 1)));
     };
     r.addEventListener("scroll", on, { passive: true });
     return () => r.removeEventListener("scroll", on);
@@ -86,8 +84,7 @@ export default function Services() {
     };
   }, []);
 
-  const main = services.items.slice(0, 5);
-  const other = services.items[5];
+  const main = services.items;
 
   return (
     <section id="servicos" ref={root} aria-labelledby="servicos-titulo" className="relative bg-sand/60 py-24 sm:py-32 lg:py-44">
@@ -123,9 +120,6 @@ export default function Services() {
                   </div>
                   {/* moldura técnica que se aperta ao passar o rato */}
                   <div aria-hidden className="crop-marks pointer-events-none absolute inset-4 opacity-80 transition-all duration-700 ease-[var(--ease-out-expo)] [--c:var(--color-wheat)] group-hover:inset-6 group-hover:opacity-100" />
-                  <span className="absolute left-6 top-5 text-[0.7rem] font-medium tracking-[0.2em] text-wheat/85 [transform:translateZ(30px)]">
-                    {String(i + 1).padStart(2, "0")} / {String(services.items.length).padStart(2, "0")}
-                  </span>
                 </div>
                 <div className="mt-6 grid gap-3 sm:grid-cols-[1fr_auto] sm:items-start">
                   <div>
@@ -148,35 +142,12 @@ export default function Services() {
             </li>
           ))}
 
-          {/* Outros trabalhos — cartão de convite */}
-          <li data-reveal className={`${slide} lg:col-span-6 lg:col-start-7 lg:-mt-32`}>
-            <article className="grain relative flex h-full flex-col justify-end overflow-hidden bg-charcoal p-8 text-wheat sm:p-12 lg:h-auto">
-              <Picture
-                name={other.image}
-                alt=""
-                sizes="50vw"
-                className="absolute inset-0"
-                imgClassName="h-full w-full object-cover opacity-25 mix-blend-luminosity"
-              />
-              <div className="relative">
-                <span className="eyebrow text-gold">06 / 06</span>
-                <h3 className="display mt-6 text-[clamp(2.4rem,5vw,4rem)]">{other.title}</h3>
-                <p className="mt-4 max-w-md leading-relaxed text-wheat/75">{other.text}</p>
-                <button type="button" onClick={() => requestQuote(other.id)} className="btn btn-gold mt-8">
-                  Falar sobre o meu projeto <span className="arrow" aria-hidden>→</span>
-                </button>
-              </div>
-            </article>
-          </li>
         </ul>
 
         {/* Indicador do carrossel (telemóvel/tablet) */}
         <div className="mt-6 flex items-center gap-4 lg:hidden" aria-hidden>
-          <span className="eyebrow tabular-nums text-earth">
-            {String(slideIdx + 1).padStart(2, "0")} / {String(services.items.length).padStart(2, "0")}
-          </span>
           <span className="relative h-px flex-1 bg-charcoal/15">
-            <span className="absolute inset-y-0 left-0 w-full origin-left bg-earth transition-transform duration-150" style={{ transform: `scaleX(${0.17 + railP * 0.83})` }} />
+            <span className="absolute inset-y-0 left-0 w-full origin-left bg-earth transition-transform duration-150" style={{ transform: `scaleX(${0.2 + railP * 0.8})` }} />
           </span>
           <span className="eyebrow text-charcoal/50">Deslize →</span>
         </div>

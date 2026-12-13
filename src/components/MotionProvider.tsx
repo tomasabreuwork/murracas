@@ -41,6 +41,7 @@ export default function MotionProvider() {
     if (fine) {
       lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1, anchors: { offset: 0 } });
       window.__lenis = lenis;
+      lenis.scrollTo(0, { immediate: true, force: true });
       lenis.on("scroll", ScrollTrigger.update);
       const tick = (t: number) => lenis!.raf(t * 1000);
       gsap.ticker.add(tick);
@@ -71,6 +72,7 @@ export default function MotionProvider() {
 
     // Recalcular depois de fontes/imagens
     const refresh = () => ScrollTrigger.refresh();
+    ScrollTrigger.clearScrollMemory("manual");
     document.fonts?.ready.then(refresh);
     window.addEventListener("load", refresh);
 

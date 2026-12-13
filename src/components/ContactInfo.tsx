@@ -16,7 +16,7 @@ export default function ContactInfo({ compact = false }: { compact?: boolean }) 
   const socials = Object.entries(company.social).filter(([, v]) => v) as [string, string][];
   const names: Record<string, string> = { facebook: "Facebook", instagram: "Instagram", linkedin: "LinkedIn" };
 
-  const rows: { k: string; v: React.ReactNode }[] = [
+  const rows: ({ k: string; v: React.ReactNode } | false)[] = [
     {
       k: "Telefone",
       v: company.phone ? (
@@ -37,7 +37,7 @@ export default function ContactInfo({ compact = false }: { compact?: boolean }) 
         <Pending what="Email" />
       ),
     },
-    {
+    !!place && {
       k: "Localização",
       v: place ? (
         company.address.mapsUrl ? (
@@ -56,8 +56,8 @@ export default function ContactInfo({ compact = false }: { compact?: boolean }) 
       v: company.hours ? (
         <span className="block space-y-1">
           {company.hours.map((h) => (
-            <span key={h.days} className="block">
-              {h.days} · {h.time}
+            <span key={h.time} className="block">
+              {h.days ? `${h.days} · ${h.time}` : h.time}
             </span>
           ))}
         </span>
@@ -65,7 +65,7 @@ export default function ContactInfo({ compact = false }: { compact?: boolean }) 
         <Pending what="Horário" />
       ),
     },
-    {
+    socials.length > 0 && {
       k: "Redes sociais",
       v: socials.length ? (
         <span className="flex flex-wrap gap-x-5 gap-y-1">
@@ -83,7 +83,7 @@ export default function ContactInfo({ compact = false }: { compact?: boolean }) 
 
   return (
     <dl className={compact ? "space-y-4" : "divide-y divide-wheat/10 border-y border-wheat/10"}>
-      {rows.map((r) => (
+      {rows.filter((r): r is { k: string; v: React.ReactNode } => !!r).map((r) => (
         <div key={r.k} className={compact ? "" : "grid gap-1 py-5 sm:grid-cols-[9rem_1fr]"}>
           <dt className="eyebrow text-gold/90">{r.k}</dt>
           <dd className="text-[0.98rem] text-wheat/85">{r.v}</dd>

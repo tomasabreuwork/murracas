@@ -15,9 +15,9 @@ export const company = {
   /** URL público do site (sem barra final). Usado no SEO, sitemap e partilhas. */
   siteUrl: "https://tomasabreuwork.github.io/murracas",
 
-  phone: null as string | null, // ex.: "+351 912 345 678"
-  email: null as string | null, // ex.: "geral@murracas.pt"
-  whatsapp: null as string | null, // só dígitos com indicativo, ex.: "351912345678"
+  phone: "+351 968 433 333" as string | null,
+  email: "murracasprojetos@gmail.com" as string | null,
+  whatsapp: "351968433333" as string | null, // só dígitos com indicativo
 
   address: {
     street: null as string | null,
@@ -30,7 +30,7 @@ export const company = {
   /** Zonas servidas (SEO local). ex.: ["Viseu", "Mangualde", "Tondela"] */
   areaServed: [] as string[],
 
-  hours: null as { days: string; time: string }[] | null, // ex.: [{ days: "Seg–Sex", time: "08:00–18:00" }]
+  hours: [{ days: null, time: "9h00 – 16h00" }] as { days: string | null; time: string }[] | null,
 
   social: {
     facebook: null as string | null,
@@ -49,8 +49,9 @@ export const company = {
    * - FormSubmit: formEndpoint "https://formsubmit.co/ajax/<email ou código>"
    * Se ficar a null, o formulário prepara um email (requer `email` acima).
    */
-  formEndpoint: null as string | null,
-  formAccessKey: null as string | null,
+  formEndpoint: "https://api.web3forms.com/submit" as string | null,
+  /** Chave pública do Web3Forms (pode estar no código do site; identifica o formulário). */
+  formAccessKey: "1a59929a-d13a-47fd-9166-a3b0d2f50ccd" as string | null,
 } as const;
 
 export const nav = [
@@ -113,7 +114,7 @@ export type Service = {
 export const services = {
   title: "O que fazemos",
   intro:
-    "Seis formas de trabalhar o metal. Uma mesma exigência: rigor do primeiro corte ao último acabamento.",
+    "Cinco formas de trabalhar o metal. Uma mesma exigência: rigor do primeiro corte ao último acabamento.",
   items: [
     {
       id: "serralharia",
@@ -149,13 +150,6 @@ export const services = {
       text: "Soluções personalizadas, desde pequenas peças até trabalhos de maior dimensão.",
       image: "perfil-medida",
       alt: "Perfil metálico a ser cortado à medida, com faíscas",
-    },
-    {
-      id: "outros",
-      title: "Outros Trabalhos",
-      text: "Tem um trabalho diferente em mente? Avaliamos outros serviços dentro destas áreas. Cada pedido é analisado individualmente, mediante orçamento.",
-      image: "rebarbadora-faiscas",
-      alt: "Faíscas de uma rebarbadora numa oficina escura",
     },
   ] satisfies Service[],
 };

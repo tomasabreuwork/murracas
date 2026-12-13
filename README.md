@@ -15,8 +15,8 @@ Os textos e dados estão separados do design, em **`src/content/site.ts`**:
 |---|---|
 | Telefone, email, morada, horário, redes sociais, NIF | `company` |
 | Cidade / zonas servidas (SEO local) | `company.address.city`, `company.areaServed` |
-| Destino do formulário | `company.formEndpoint` |
-| Textos de cada secção, serviços, processo e portefólio | restantes exportações |
+| Destino do formulário (Web3Forms) | `company.formEndpoint`, `company.formAccessKey` |
+| Textos de cada secção, serviços e portefólio | restantes exportações |
 
 Os campos a `null` aparecem no site como "a definir" e não geram links.
 

@@ -1,7 +1,7 @@
 import { company } from "@/content/site";
 
 /**
- * Botão flutuante (canto superior direito, por baixo da navbar) que abre
+ * Botão flutuante (canto inferior direito) que abre
  * o chat do WhatsApp com uma mensagem já escrita.
  * Sem número configurado, o WhatsApp abre com a mensagem e pede para escolher
  * o contacto — por isso convém preencher `company.whatsapp`.
@@ -16,7 +16,7 @@ export default function WhatsAppButton() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Falar connosco no WhatsApp (abre numa nova janela)"
-      className="group fixed right-4 top-[5.25rem] z-40 flex h-14 w-14 items-center justify-center rounded-full border border-wheat/20 bg-charcoal/90 text-[#25D366] shadow-[0_10px_30px_-8px_rgb(31_27_23/0.6)] backdrop-blur-md transition-[transform,background-color,border-color] duration-500 ease-[var(--ease-out-expo)] hover:scale-110 hover:border-[#25D366]/60 active:scale-95 sm:right-8 lg:right-12 lg:top-24"
+      className="group fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-4 z-40 flex h-14 w-14 items-center justify-center rounded-full border border-wheat/20 bg-charcoal/90 text-[#25D366] shadow-[0_10px_30px_-8px_rgb(31_27_23/0.6)] backdrop-blur-md transition-[transform,background-color,border-color] duration-500 ease-[var(--ease-out-expo)] hover:scale-110 hover:border-[#25D366]/60 active:scale-95 sm:bottom-8 sm:right-8 lg:right-12"
     >
       <span aria-hidden className="absolute inset-0 rounded-full border border-[#25D366]/50 motion-safe:animate-[wa-pulse_2.8s_ease-out_infinite]" />
       <svg viewBox="0 0 24 24" className="h-7 w-7" fill="currentColor" aria-hidden="true">

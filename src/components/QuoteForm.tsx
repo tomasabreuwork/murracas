@@ -99,13 +99,15 @@ export default function QuoteForm() {
       data.append("telefone", v.telefone.trim());
       data.append("tipo", v.tipo);
       data.append("descricao", v.descricao.trim());
-      data.append("_subject", `Pedido de orçamento — ${v.tipo} — ${v.nome.trim()}`);
+      // Web3Forms usa "subject"; Formspree usa "_subject"
+      data.append(company.formAccessKey ? "subject" : "_subject", `Pedido de orçamento — ${v.tipo} — ${v.nome.trim()}`);
       if (company.formAccessKey) data.append("access_key", company.formAccessKey); // Web3Forms
       data.append("from_name", "Site MURRAÇAS");
       data.append("replyto", v.email.trim());
       try {
         const res = await fetch(company.formEndpoint, { method: "POST", body: data, headers: { Accept: "application/json" } });
-        if (!res.ok) throw new Error(String(res.status));
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || json.success === false) throw new Error(json.message || String(res.status));
         try {
           localStorage.setItem("murracas-last-quote", String(Date.now()));
         } catch {}
