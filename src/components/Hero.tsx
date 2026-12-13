@@ -1,10 +1,9 @@
 "use client";
 import { useEffect, useRef } from "react";
-import { hero } from "@/content/site";
+import { hero, company } from "@/content/site";
 import { gsap, MOTION_OK } from "@/lib/gsap";
 import Picture from "./Picture";
 import Sparks from "./Sparks";
-import { onIntroDone } from "./Loader";
 import { scrollToTarget } from "./MotionProvider";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
@@ -43,18 +42,14 @@ export default function Hero() {
   useEffect(() => {
     const el = root.current!;
     const mm = gsap.matchMedia();
-    let off = () => {};
     mm.add(MOTION_OK, () => {
-      gsap.set(el.querySelectorAll(".h-line > span"), { y: 0, yPercent: 110 });
-      gsap.set(el.querySelectorAll(".h-fade"), { opacity: 0, y: 20 });
-      gsap.set(el.querySelector(".h-media"), { scale: 1.18 });
-
-      off = onIntroDone(() => {
-        const tl = gsap.timeline();
-        tl.to(el.querySelector(".h-media"), { scale: 1.06, duration: 2.4, ease: "expo.out" })
-          .to(el.querySelectorAll(".h-line > span"), { yPercent: 0, duration: 1.4, stagger: 0.1 }, 0.1)
-          .to(el.querySelectorAll(".h-fade"), { opacity: 1, y: 0, duration: 1.2, stagger: 0.08 }, 0.6);
-      });
+      // 1) o nome surge letra a letra; 2) ~2 s depois, a frase
+      const tl = gsap.timeline();
+      tl.fromTo(el.querySelector(".h-media"), { scale: 1.18 }, { scale: 1.05, duration: 2.6, ease: "expo.out" }, 0)
+        .to(el.querySelectorAll(".h-char"), { y: 0, duration: 1.3, stagger: 0.06 }, 0.15)
+        .fromTo(el.querySelector(".h-rule"), { scaleX: 0 }, { scaleX: 1, duration: 1.2, ease: "expo.inOut" }, 0.9)
+        .to(el.querySelectorAll(".h-phrase"), { opacity: 1, y: 0, duration: 1.4, stagger: 0.15 }, 2.1)
+        .to(el.querySelectorAll(".h-fade"), { opacity: 1, duration: 1 }, 2.6);
 
       // Parallax ao sair
       gsap.to(el.querySelector(".h-parallax"), {
@@ -69,11 +64,10 @@ export default function Hero() {
         scrollTrigger: { trigger: el, start: "top top", end: "bottom top", scrub: true },
       });
     });
-    return () => {
-      off();
-      mm.revert();
-    };
+    return () => mm.revert();
   }, []);
+
+  const [before, after] = hero.phrase.split(hero.italicWord);
 
   return (
     <section
@@ -107,86 +101,59 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Sombras para legibilidade */}
-      <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink via-ink/35 to-ink/60 md:bg-gradient-to-r md:from-ink/95 md:via-ink/55 md:to-ink/10" />
+      {/* Sombras para legibilidade do título ao centro */}
+      <div aria-hidden className="absolute inset-0 bg-ink/45" />
+      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgb(31_27_23/0.75)_0%,rgb(31_27_23/0.25)_60%,transparent_100%)]" />
       <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink to-transparent" />
 
       <div className="hidden md:block">
         <Sparks ox={0.66} oy={0.6} density={0.9} />
       </div>
 
-      <div className="h-content relative z-10 mx-auto flex w-full max-w-[1600px] flex-1 flex-col justify-end px-5 pb-28 pt-32 sm:px-8 md:justify-center md:pb-24 lg:px-12">
-        <p className="h-fade eyebrow mb-6 flex items-center gap-3 text-gold">
-          <span className="h-px w-8 bg-gold" /> {hero.eyebrow}
-        </p>
-
-        <h1 className="display max-w-[14ch] text-[clamp(3.1rem,13.5vw,9.5rem)] text-wheat md:text-[clamp(4.5rem,8.4vw,9.5rem)]">
-          {hero.titleLines.map((line) => (
-            <span key={line} className="h-line block overflow-hidden pb-[0.08em]">
-              <span className="block">
-                {line.split(" ").map((w, i, arr) =>
-                  w === hero.italicWord ? (
-                    <em key={i} className="text-gold">
-                      {w}
-                      {i < arr.length - 1 ? " " : ""}
-                    </em>
-                  ) : (
-                    <span key={i}>
-                      {w}
-                      {i < arr.length - 1 ? " " : ""}
-                    </span>
-                  ),
-                )}
+      <div className="h-content relative z-10 mx-auto flex w-full max-w-[1600px] flex-1 flex-col items-center justify-center px-5 py-28 text-center sm:px-8">
+        <h1 className="display overflow-hidden pb-[0.06em] text-[clamp(3.6rem,17vw,13rem)] uppercase leading-[0.9] tracking-[0.01em] text-wheat">
+          <span className="sr-only">{company.name}</span>
+          <span aria-hidden className="flex">
+            {company.name.split("").map((c, i) => (
+              <span key={i} className="h-char inline-block">
+                {c}
               </span>
-            </span>
-          ))}
-        </h1>
-
-        <p className="h-fade mt-7 max-w-[34rem] text-[1.02rem] leading-relaxed text-wheat/80 md:text-lg">{hero.subtitle}</p>
-
-        <div className="h-fade mt-9 flex flex-col gap-3 xs:flex-row">
-          <a
-            href="#trabalhos"
-            onClick={(e) => {
-              e.preventDefault();
-              scrollToTarget("#trabalhos");
-            }}
-            className="btn btn-gold"
-          >
-            Explorar trabalhos <span className="arrow" aria-hidden>→</span>
-          </a>
-          <a
-            href="#contacto"
-            onClick={(e) => {
-              e.preventDefault();
-              scrollToTarget("#contacto");
-            }}
-            className="btn btn-ghost-light"
-          >
-            Pedir orçamento
-          </a>
-        </div>
-      </div>
-
-      {/* Rodapé do hero */}
-      <div className="h-fade absolute inset-x-0 bottom-0 z-10 mx-auto flex max-w-[1600px] items-end justify-between px-5 pb-7 sm:px-8 lg:px-12">
-        <p className="eyebrow text-wheat/60">
-          Ferro <span className="text-gold">·</span> Aço <span className="text-gold">·</span> Inox
-        </p>
-        <button
-          type="button"
-          onClick={() => scrollToTarget("#sobre")}
-          className="group flex items-center gap-3 text-wheat/70 transition-colors hover:text-wheat"
-          aria-label="Descer para a secção seguinte"
-        >
-          <span className="eyebrow hidden sm:inline">Descer</span>
-          <span className="relative block h-12 w-px overflow-hidden bg-wheat/20">
-            <span className="absolute inset-0 bg-gold motion-safe:animate-[scroll-cue_2.2s_cubic-bezier(0.76,0,0.24,1)_infinite]" />
+            ))}
           </span>
-        </button>
+        </h1>
+        <span aria-hidden className="h-rule mt-5 block h-px w-24 origin-center bg-gold sm:w-32" />
+
+        <p className="display mt-6 max-w-[22ch] text-[clamp(1.7rem,6.2vw,3.4rem)] leading-[1.05] text-wheat/95">
+          <span className="h-phrase inline-block">{before.trim()}</span>{" "}
+          <em className="h-phrase inline-block text-gold">{hero.italicWord}</em>{" "}
+          <span className="h-phrase inline-block">{after.trim()}</span>
+        </p>
+
+        <a
+          href="#contacto"
+          onClick={(e) => {
+            e.preventDefault();
+            scrollToTarget("#contacto");
+          }}
+          className="h-fade btn btn-ghost-light mt-10"
+        >
+          Pedir orçamento
+        </a>
       </div>
 
-      <p className="absolute right-5 top-24 z-10 hidden text-[0.65rem] uppercase tracking-[0.2em] text-wheat/40 md:block lg:right-12">
+      {/* Indicação de scroll */}
+      <button
+        type="button"
+        onClick={() => scrollToTarget("#sobre")}
+        className="h-fade absolute bottom-6 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-3 text-wheat/70 transition-colors hover:text-wheat"
+        aria-label="Descer para a secção seguinte"
+      >
+        <span className="relative block h-12 w-px overflow-hidden bg-wheat/20">
+          <span className="absolute inset-0 bg-gold motion-safe:animate-[scroll-cue_2.2s_cubic-bezier(0.76,0,0.24,1)_infinite]" />
+        </span>
+      </button>
+
+      <p className="absolute bottom-7 right-5 z-10 hidden text-[0.65rem] uppercase tracking-[0.2em] text-wheat/40 md:block lg:right-12">
         Imagem ilustrativa
       </p>
     </section>

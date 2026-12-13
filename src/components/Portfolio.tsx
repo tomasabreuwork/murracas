@@ -3,7 +3,6 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import { portfolio } from "@/content/site";
 import { gsap, Flip, MOTION_OK } from "@/lib/gsap";
 import Picture from "./Picture";
-import Chapter from "./Chapter";
 import Lightbox from "./Lightbox";
 
 type Filter = (typeof portfolio.categories)[number]["id"];
@@ -65,8 +64,7 @@ export default function Portfolio() {
       <div className="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12">
         <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <Chapter n={portfolio.chapter} label={portfolio.chapterLabel} tone="light" />
-            <h2 id="trabalhos-titulo" data-split className="display mt-8 text-[clamp(3.4rem,13vw,10rem)]">
+            <h2 id="trabalhos-titulo" data-split className="display text-[clamp(3.4rem,13vw,10rem)]">
               {portfolio.title}
             </h2>
             <p className="mt-4 flex max-w-md items-start gap-3 text-sm text-wheat/60">

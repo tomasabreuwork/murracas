@@ -4,19 +4,16 @@ import { company, contact } from "@/content/site";
 import { PREFILL_EVENT } from "./Services";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-const MAX_FILES = 5;
-const MAX_TOTAL = 10 * 1024 * 1024; // 10 MB
-const ACCEPT = "image/*,.pdf,.doc,.docx,.dwg,.dxf";
 const COOLDOWN_MS = 60_000;
 const MIN_FILL_MS = 3_000;
 
 type Values = { nome: string; email: string; telefone: string; tipo: string; descricao: string; consentimento: boolean };
-type Errors = Partial<Record<keyof Values | "ficheiros", string>>;
+type Errors = Partial<Record<keyof Values, string>>;
 type Status = "idle" | "sending" | "success" | "mailto" | "error" | "unconfigured";
 
 const empty: Values = { nome: "", email: "", telefone: "", tipo: "", descricao: "", consentimento: false };
 
-function validate(v: Values, files: File[]): Errors {
+function validate(v: Values): Errors {
   const e: Errors = {};
   if (v.nome.trim().length < 2) e.nome = "Indique o seu nome.";
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email.trim())) e.email = "Indique um email válido (ex.: nome@dominio.pt).";
@@ -25,24 +22,17 @@ function validate(v: Values, files: File[]): Errors {
   if (!v.tipo) e.tipo = "Escolha o tipo de trabalho.";
   if (v.descricao.trim().length < 20) e.descricao = "Descreva o projeto em pelo menos 20 caracteres (medidas, material, local…).";
   if (!v.consentimento) e.consentimento = "É necessário aceitar para podermos responder.";
-  if (files.length > MAX_FILES) e.ficheiros = `Máximo de ${MAX_FILES} ficheiros.`;
-  else if (files.reduce((s, f) => s + f.size, 0) > MAX_TOTAL) e.ficheiros = "Os anexos ultrapassam 10 MB no total.";
   return e;
 }
 
-const fmtSize = (b: number) => (b > 1024 * 1024 ? `${(b / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1024))} KB`);
-
 export default function QuoteForm() {
   const [v, setV] = useState<Values>(empty);
-  const [files, setFiles] = useState<File[]>([]);
   const [errors, setErrors] = useState<Errors>({});
   const [touched, setTouched] = useState<Partial<Record<keyof Values, boolean>>>({});
   const [status, setStatus] = useState<Status>("idle");
   const [msg, setMsg] = useState("");
-  const [drag, setDrag] = useState(false);
   const mountedAt = useRef(Date.now());
   const formRef = useRef<HTMLFormElement>(null);
-  const fileInput = useRef<HTMLInputElement>(null);
   const statusRef = useRef<HTMLDivElement>(null);
 
   // Pré-preenchimento a partir dos botões "Orçamento" dos serviços
@@ -58,24 +48,11 @@ export default function QuoteForm() {
   const set = <K extends keyof Values>(k: K, val: Values[K]) => {
     const next = { ...v, [k]: val };
     setV(next);
-    if (touched[k] || errors[k]) setErrors((e) => ({ ...e, [k]: validate(next, files)[k] }));
+    if (touched[k] || errors[k]) setErrors((e) => ({ ...e, [k]: validate(next)[k] }));
   };
   const blur = (k: keyof Values) => {
     setTouched((t) => ({ ...t, [k]: true }));
-    setErrors((e) => ({ ...e, [k]: validate(v, files)[k] }));
-  };
-
-  const addFiles = (list: FileList | null) => {
-    if (!list) return;
-    const next = [...files, ...Array.from(list)].slice(0, MAX_FILES + 1);
-    setFiles(next);
-    setErrors((e) => ({ ...e, ficheiros: validate(v, next).ficheiros }));
-    if (fileInput.current) fileInput.current.value = "";
-  };
-  const removeFile = (i: number) => {
-    const next = files.filter((_, j) => j !== i);
-    setFiles(next);
-    setErrors((e) => ({ ...e, ficheiros: validate(v, next).ficheiros }));
+    setErrors((e) => ({ ...e, [k]: validate(v)[k] }));
   };
 
   const announce = (s: Status, m: string) => {
@@ -87,7 +64,7 @@ export default function QuoteForm() {
   const submit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
-    const errs = validate(v, files);
+    const errs = validate(v);
     setErrors(errs);
     setTouched({ nome: true, email: true, telefone: true, tipo: true, descricao: true, consentimento: true });
     const firstKey = Object.keys(errs)[0];
@@ -123,7 +100,9 @@ export default function QuoteForm() {
       data.append("tipo", v.tipo);
       data.append("descricao", v.descricao.trim());
       data.append("_subject", `Pedido de orçamento — ${v.tipo} — ${v.nome.trim()}`);
-      files.forEach((f) => data.append("anexos", f, f.name));
+      if (company.formAccessKey) data.append("access_key", company.formAccessKey); // Web3Forms
+      data.append("from_name", "Site MURRAÇAS");
+      data.append("replyto", v.email.trim());
       try {
         const res = await fetch(company.formEndpoint, { method: "POST", body: data, headers: { Accept: "application/json" } });
         if (!res.ok) throw new Error(String(res.status));
@@ -131,7 +110,6 @@ export default function QuoteForm() {
           localStorage.setItem("murracas-last-quote", String(Date.now()));
         } catch {}
         setV(empty);
-        setFiles([]);
         setTouched({});
         announce("success", "");
       } catch {
@@ -148,17 +126,11 @@ export default function QuoteForm() {
         `Tipo de trabalho: ${v.tipo}`,
         "",
         v.descricao,
-        files.length ? `\n(Anexar: ${files.map((f) => f.name).join(", ")})` : "",
       ]
         .filter((x) => x !== null)
         .join("\n");
       window.location.href = `mailto:${company.email}?subject=${encodeURIComponent(`Pedido de orçamento — ${v.tipo}`)}&body=${encodeURIComponent(body)}`;
-      announce(
-        "mailto",
-        files.length
-          ? "Abrimos o seu programa de email com o pedido preenchido. Anexe as fotografias/documentos à mensagem antes de enviar."
-          : "Abrimos o seu programa de email com o pedido preenchido. Basta carregar em enviar.",
-      );
+      announce("mailto", "Abrimos o seu programa de email com o pedido preenchido. Basta carregar em enviar.");
       return;
     }
 
@@ -260,51 +232,6 @@ export default function QuoteForm() {
             {fieldErr("descricao") ?? <span />}
             <span className="mt-2 text-xs tabular-nums text-wheat/35">{v.descricao.length}/4000</span>
           </div>
-        </div>
-
-        {/* Anexos */}
-        <div className="sm:col-span-2">
-          <p className="eyebrow text-wheat/70" id="anexos-label">
-            Fotografias ou documentos <span className="normal-case tracking-normal text-wheat/40">(opcional · até {MAX_FILES} ficheiros, 10 MB)</span>
-          </p>
-          <label
-            onDragOver={(e) => {
-              e.preventDefault();
-              setDrag(true);
-            }}
-            onDragLeave={() => setDrag(false)}
-            onDrop={(e) => {
-              e.preventDefault();
-              setDrag(false);
-              addFiles(e.dataTransfer.files);
-            }}
-            className={`mt-3 flex min-h-24 cursor-pointer flex-col items-center justify-center gap-1 border border-dashed px-4 py-6 text-center transition-colors ${
-              drag ? "border-gold bg-gold/10" : "border-wheat/25 hover:border-wheat/50"
-            }`}
-          >
-            <span className="text-sm text-wheat/85">
-              <span className="text-gold underline underline-offset-4">Escolher ficheiros</span>
-              <span className="hidden sm:inline"> ou arraste para aqui</span>
-            </span>
-            <span className="text-xs text-wheat/45">Imagens, PDF, DOC, DWG/DXF</span>
-            <input ref={fileInput} type="file" name="ficheiros" multiple accept={ACCEPT} className="sr-only" aria-labelledby="anexos-label" aria-describedby={errors.ficheiros ? "ficheiros-erro" : undefined} onChange={(e) => addFiles(e.target.files)} />
-          </label>
-          {files.length > 0 && (
-            <ul className="mt-3 space-y-2">
-              {files.map((f, i) => (
-                <li key={`${f.name}-${i}`} className="flex items-center justify-between gap-3 border-b border-wheat/10 pb-2 text-sm">
-                  <span className="truncate text-wheat/85">{f.name}</span>
-                  <span className="flex shrink-0 items-center gap-3 text-wheat/45">
-                    {fmtSize(f.size)}
-                    <button type="button" onClick={() => removeFile(i)} className="grid h-9 w-9 place-items-center rounded-full text-wheat/70 hover:bg-wheat/10 hover:text-wheat" aria-label={`Remover ${f.name}`}>
-                      ✕
-                    </button>
-                  </span>
-                </li>
-              ))}
-            </ul>
-          )}
-          {fieldErr("ficheiros")}
         </div>
 
         <div className="sm:col-span-2">

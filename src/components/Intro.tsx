@@ -3,7 +3,6 @@ import { useEffect, useRef } from "react";
 import { intro } from "@/content/site";
 import { gsap, MOTION_OK } from "@/lib/gsap";
 import Picture from "./Picture";
-import Chapter from "./Chapter";
 
 export default function Intro() {
   const root = useRef<HTMLElement>(null);
@@ -39,8 +38,7 @@ export default function Intro() {
     <section id="sobre" ref={root} className="relative overflow-hidden bg-paper py-24 sm:py-32 lg:py-44">
       <div className="mx-auto grid max-w-[1600px] gap-16 px-5 sm:px-8 lg:grid-cols-12 lg:gap-8 lg:px-12">
         <div className="lg:col-span-6 lg:pt-10">
-          <Chapter n={intro.chapter} label={intro.chapterLabel} />
-          <h2 data-split className="display mt-8 text-[clamp(2.6rem,9vw,6.4rem)] text-charcoal">
+          <h2 data-split className="display text-[clamp(2.6rem,9vw,6.4rem)] text-charcoal">
             {intro.title[0]} <em className="text-earth">{intro.title[1]}</em>
           </h2>
           <div className="mt-10 max-w-[36rem] space-y-5 text-[1.05rem] leading-relaxed text-charcoal/80 lg:ml-[12%]">

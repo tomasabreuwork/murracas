@@ -5,6 +5,8 @@ import { company } from "@/content/site";
 import { seo, localBusinessJsonLd } from "@/lib/seo";
 import MotionProvider from "@/components/MotionProvider";
 import Cursor from "@/components/Cursor";
+import ScrollBar from "@/components/ScrollBar";
+import WhatsAppButton from "@/components/WhatsAppButton";
 
 const display = Instrument_Serif({
   subsets: ["latin"],
@@ -73,6 +75,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         <MotionProvider />
         <Cursor />
+        <ScrollBar />
+        <WhatsAppButton />
       </body>
     </html>
   );

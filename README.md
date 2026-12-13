@@ -20,16 +20,22 @@ Os textos e dados estão separados do design, em **`src/content/site.ts`**:
 
 Os campos a `null` aparecem no site como "a definir" e não geram links.
 
-### Formulário de orçamento
+### Formulário de orçamento (receber os pedidos por email)
 
-O site é estático, por isso o envio precisa de um serviço externo:
+O site é estático, por isso o envio passa por um serviço externo gratuito. Recomendado: **Web3Forms**.
 
-1. Crie um formulário em [Formspree](https://formspree.io) (suporta anexos) ou serviço equivalente.
-2. Cole o endpoint em `company.formEndpoint` (ex.: `https://formspree.io/f/xxxxxxx`).
+1. Em https://web3forms.com escreva o email onde quer receber os orçamentos → recebe uma *access key* nesse email.
+2. Em `site.ts`: `formEndpoint: "https://api.web3forms.com/submit"` e `formAccessKey: "<a chave>"`.
+3. `git commit` + push + `bash scripts/deploy.sh`.
 
-Sem endpoint, mas com `company.email` preenchido, o formulário abre o programa de email do
-visitante com o pedido já escrito. Sem nenhum dos dois, avisa honestamente que o envio ainda não está ativo.
-Proteções: campo-isco anti-robôs, tempo mínimo de preenchimento, 1 envio por minuto, limite de 5 ficheiros / 10 MB.
+Alternativas: Formspree (`https://formspree.io/f/<id>`) ou FormSubmit (`https://formsubmit.co/ajax/<email>`).
+Sem endpoint, mas com `company.email`, o formulário abre o programa de email do visitante com o pedido escrito.
+Proteções: campo-isco anti-robôs, tempo mínimo de preenchimento, 1 envio por minuto.
+
+### WhatsApp
+
+Botão flutuante no canto superior direito. Preencha `company.whatsapp` (só dígitos, com indicativo, ex.: `351912345678`)
+e ajuste `company.whatsappMessage` (mensagem já escrita ao abrir o chat).
 
 ## Imagens
 

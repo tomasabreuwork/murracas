@@ -38,12 +38,19 @@ export const company = {
     linkedin: null as string | null,
   },
 
+  /** Mensagem que aparece já escrita ao abrir o WhatsApp pelo botão flutuante. */
+  whatsappMessage: "Olá! Vim pelo site da MURRAÇAS e gostaria de pedir um orçamento.",
+
   /**
-   * Envio do formulário. Sem backend próprio (site estático), use um serviço
-   * como Formspree ou Web3Forms e cole aqui o endpoint. Se ficar a null, o
-   * formulário prepara um email (requer `email` acima).
+   * Envio do formulário para o seu email (site estático → serviço externo grátis).
+   * Ver README, secção "Formulário de orçamento".
+   * - Web3Forms:  formEndpoint "https://api.web3forms.com/submit" + formAccessKey "<chave>"
+   * - Formspree:  formEndpoint "https://formspree.io/f/<id>"
+   * - FormSubmit: formEndpoint "https://formsubmit.co/ajax/<email ou código>"
+   * Se ficar a null, o formulário prepara um email (requer `email` acima).
    */
   formEndpoint: null as string | null,
+  formAccessKey: null as string | null,
 } as const;
 
 export const nav = [
@@ -57,18 +64,14 @@ export const nav = [
 export type ImageKey = keyof typeof import("./images.json");
 
 export const hero = {
-  eyebrow: "Serralharia & Metalomecânica",
-  titleLines: ["Do metal,", "nascem novas", "possibilidades."],
+  /** Frase que surge por baixo do nome, ~2 s depois. */
+  phrase: "Do metal, nascem novas possibilidades.",
   italicWord: "novas",
-  subtitle:
-    "Serralharia, soldadura e soluções personalizadas em ferro e aço inoxidável. Transformamos ideias em trabalhos feitos à medida.",
   imageDesktop: "soldador-faiscas" as ImageKey,
   imageMobile: "soldador-dourado" as ImageKey,
 };
 
 export const intro = {
-  chapter: "01",
-  chapterLabel: "A essência",
   title: ["Mais do que trabalhar metal.", "Dar forma a ideias."],
   paragraphs: [
     "A MURRAÇAS é uma pequena empresa de serralharia e metalomecânica dedicada ao trabalho em ferro e aço inoxidável. Cada peça começa numa conversa e termina num trabalho pensado para o lugar onde vai viver.",
@@ -82,8 +85,6 @@ export const intro = {
 };
 
 export const materials = {
-  chapter: "02",
-  chapterLabel: "A matéria-prima",
   title: "Tudo começa num perfil de metal.",
   items: [
     {
@@ -110,8 +111,6 @@ export type Service = {
 };
 
 export const services = {
-  chapter: "03",
-  chapterLabel: "O ofício",
   title: "O que fazemos",
   intro:
     "Seis formas de trabalhar o metal. Uma mesma exigência: rigor do primeiro corte ao último acabamento.",
@@ -161,47 +160,9 @@ export const services = {
   ] satisfies Service[],
 };
 
-export const process = {
-  chapter: "04",
-  chapterLabel: "O processo",
-  title: "Da ideia à realidade.",
-  steps: [
-    {
-      n: "01",
-      title: "Conversa",
-      text: "O cliente apresenta a sua ideia, necessidade ou projeto. Ouvimos, fazemos perguntas e percebemos o essencial.",
-      image: "corte-perfil-aco" as ImageKey,
-      alt: "Perfil de aço a ser trabalhado na oficina",
-    },
-    {
-      n: "02",
-      title: "Planeamento",
-      text: "Analisamos os requisitos e definimos a solução adequada: materiais, medidas, acabamentos e prazos.",
-      image: "escada-metalica" as ImageKey,
-      alt: "Geometria de uma escada metálica vista de cima",
-    },
-    {
-      n: "03",
-      title: "Execução",
-      text: "Damos forma ao projeto através de técnicas de serralharia, corte, soldadura e transformação de metal.",
-      image: "soldadura-chapa" as ImageKey,
-      alt: "Soldadura de uma estrutura em chapa metálica",
-    },
-    {
-      n: "04",
-      title: "Resultado",
-      text: "Entregamos uma solução pensada para responder às necessidades do cliente — e para durar.",
-      image: "escada-quadrada" as ImageKey,
-      alt: "Escada com guardas metálicas vista de cima",
-    },
-  ],
-};
-
 export type PortfolioCategory = "escadas" | "inox" | "estruturas" | "soldadura";
 
 export const portfolio = {
-  chapter: "05",
-  chapterLabel: "O resultado",
   title: "Trabalhos",
   note: "Imagens ilustrativas. Os trabalhos realizados pela MURRAÇAS serão publicados em breve.",
   categories: [
@@ -225,22 +186,7 @@ export const portfolio = {
   ] as { image: ImageKey; title: string; category: PortfolioCategory; alt: string; layout: "tall" | "wide" | "big" | "normal" }[],
 };
 
-export const difference = {
-  chapter: "06",
-  chapterLabel: "A abordagem",
-  statement: "Cada projeto é diferente. A nossa abordagem também.",
-  points: [
-    { title: "Trabalhos personalizados", text: "Nada sai de catálogo. Cada peça é desenhada para o seu espaço e uso." },
-    { title: "Flexibilidade na execução", text: "Adaptamo-nos ao projeto, ao local e ao calendário de cada cliente." },
-    { title: "Atenção ao detalhe", text: "Juntas, acabamentos e medidas verificados antes de cada entrega." },
-    { title: "Diversidade de serviços", text: "Ferro, aço e inox — da reparação pontual à estrutura completa." },
-    { title: "Orçamentos à medida", text: "Cada pedido é analisado individualmente, com um orçamento claro." },
-  ],
-};
-
 export const contact = {
-  chapter: "07",
-  chapterLabel: "O próximo projeto",
   title: "Tem um projeto em mente?",
   subtitle:
     "Explique-nos o que pretende. Estamos disponíveis para analisar o seu projeto e apresentar uma solução adequada.",

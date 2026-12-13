@@ -2,7 +2,6 @@
 import { useEffect, useRef } from "react";
 import { contact, company } from "@/content/site";
 import { gsap, MOTION_OK } from "@/lib/gsap";
-import Chapter from "./Chapter";
 import ContactInfo from "./ContactInfo";
 import QuoteForm from "./QuoteForm";
 import Sparks from "./Sparks";
@@ -33,10 +32,9 @@ export default function Contact() {
       <div aria-hidden className="pointer-events-none absolute -right-40 -top-40 h-[40rem] w-[40rem] rounded-full bg-earth/20 blur-[120px]" />
 
       <div className="relative mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12">
-        <Chapter n={contact.chapter} label={contact.chapterLabel} tone="light" />
         <h2
           id="contacto-titulo"
-          className="c-title display mt-8 max-w-[12ch] bg-gradient-to-r from-wheat to-wheat bg-left bg-no-repeat bg-clip-text text-[clamp(3.2rem,12vw,10rem)] uppercase text-transparent [-webkit-text-stroke:1px_var(--color-gold)] motion-reduce:text-wheat"
+          className="c-title display max-w-[12ch] bg-gradient-to-r from-wheat to-wheat bg-left bg-no-repeat bg-clip-text text-[clamp(3.2rem,12vw,10rem)] uppercase text-transparent [-webkit-text-stroke:1px_var(--color-gold)] motion-reduce:text-wheat"
           style={{ backgroundSize: "100% 100%" }}
         >
           {contact.title}

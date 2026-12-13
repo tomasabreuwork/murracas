@@ -48,8 +48,7 @@ export default function Privacidade() {
             <section>
               <h2>2. Que dados recolhemos</h2>
               <p>
-                Através do formulário de pedido de orçamento: nome, email, telefone (opcional), tipo de trabalho, descrição
-                do projeto e os ficheiros que decida anexar.
+                Através do formulário de pedido de orçamento: nome, email, telefone (opcional), tipo de trabalho, descrição do projeto.
               </p>
             </section>
             <section>

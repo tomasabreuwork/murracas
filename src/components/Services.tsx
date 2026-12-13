@@ -1,21 +1,23 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { services, contact } from "@/content/site";
 import { gsap, MOTION_OK } from "@/lib/gsap";
 import Picture from "./Picture";
-import Chapter from "./Chapter";
 import { scrollToTarget } from "./MotionProvider";
 
 export const PREFILL_EVENT = "murracas:prefill";
 
 /** Posição de cada cartão na grelha editorial assimétrica (desktop). */
 const layout = [
-  { box: "lg:col-span-7", ratio: "aspect-[4/3]" },
-  { box: "lg:col-start-9 lg:col-span-4 lg:mt-48", ratio: "aspect-[3/4]" },
-  { box: "lg:col-start-2 lg:col-span-4 lg:-mt-24", ratio: "aspect-[3/4]" },
-  { box: "lg:col-start-7 lg:col-span-6 lg:mt-20", ratio: "aspect-[16/10]" },
-  { box: "lg:col-span-5 lg:-mt-10", ratio: "aspect-[4/5]" },
+  { box: "lg:col-span-7", ratio: "lg:aspect-[4/3]" },
+  { box: "lg:col-start-9 lg:col-span-4 lg:mt-48", ratio: "lg:aspect-[3/4]" },
+  { box: "lg:col-start-2 lg:col-span-4 lg:-mt-24", ratio: "lg:aspect-[3/4]" },
+  { box: "lg:col-start-7 lg:col-span-6 lg:mt-20", ratio: "lg:aspect-[16/10]" },
+  { box: "lg:col-span-5 lg:-mt-10", ratio: "lg:aspect-[4/5]" },
 ];
+
+/** Em telemóvel/tablet os cartões ficam num carrossel com swipe. */
+const slide = "w-[84%] shrink-0 snap-start sm:w-[46%] lg:w-auto";
 
 const typeFor: Record<string, string> = {
   serralharia: contact.workTypes[0],
@@ -33,6 +35,23 @@ function requestQuote(id: string) {
 
 export default function Services() {
   const root = useRef<HTMLElement>(null);
+  const rail = useRef<HTMLUListElement>(null);
+  const [slideIdx, setSlideIdx] = useState(0);
+  const [railP, setRailP] = useState(0);
+
+  // Indicador do carrossel (só relevante abaixo de lg)
+  useEffect(() => {
+    const r = rail.current!;
+    const on = () => {
+      const max = r.scrollWidth - r.clientWidth;
+      if (max <= 0) return;
+      const p = r.scrollLeft / max;
+      setRailP(p);
+      setSlideIdx(Math.round(p * (services.items.length - 1)));
+    };
+    r.addEventListener("scroll", on, { passive: true });
+    return () => r.removeEventListener("scroll", on);
+  }, []);
 
   useEffect(() => {
     const el = root.current!;
@@ -75,8 +94,7 @@ export default function Services() {
       <div className="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <Chapter n={services.chapter} label={services.chapterLabel} />
-            <h2 id="servicos-titulo" data-split className="display mt-8 text-[clamp(3rem,11vw,8.5rem)] text-charcoal">
+            <h2 id="servicos-titulo" data-split className="display text-[clamp(3rem,11vw,8.5rem)] text-charcoal">
               {services.title}
             </h2>
           </div>
@@ -85,11 +103,15 @@ export default function Services() {
           </p>
         </div>
 
-        <ul className="mt-16 grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:mt-28 lg:grid-cols-12 lg:gap-y-24">
+        <ul
+          ref={rail}
+          aria-label="Serviços (deslize para ver mais)"
+          className="-mx-5 mt-12 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:-mx-8 sm:scroll-px-8 sm:px-8 lg:mx-0 lg:mt-28 lg:grid lg:snap-none lg:grid-cols-12 lg:gap-x-8 lg:gap-y-24 lg:overflow-visible lg:px-0 lg:pb-0 [&::-webkit-scrollbar]:hidden"
+        >
           {main.map((s, i) => (
-            <li key={s.id} data-reveal className={`${layout[i].box} [perspective:900px]`}>
+            <li key={s.id} data-reveal className={`${slide} ${layout[i].box} [perspective:900px]`}>
               <article data-tilt className="group will-change-transform [transform-style:preserve-3d]">
-                <div className={`relative overflow-hidden bg-charcoal ${layout[i].ratio}`}>
+                <div className={`relative aspect-[4/5] overflow-hidden bg-charcoal sm:aspect-[4/3] ${layout[i].ratio}`}>
                   <div className="s-img absolute -inset-y-[10%] inset-x-0">
                     <Picture
                       name={s.image}
@@ -127,8 +149,8 @@ export default function Services() {
           ))}
 
           {/* Outros trabalhos — cartão de convite */}
-          <li data-reveal className="sm:col-span-2 lg:col-span-6 lg:col-start-7 lg:-mt-32">
-            <article className="grain relative overflow-hidden bg-charcoal p-8 text-wheat sm:p-12">
+          <li data-reveal className={`${slide} lg:col-span-6 lg:col-start-7 lg:-mt-32`}>
+            <article className="grain relative flex h-full flex-col justify-end overflow-hidden bg-charcoal p-8 text-wheat sm:p-12 lg:h-auto">
               <Picture
                 name={other.image}
                 alt=""
@@ -147,6 +169,17 @@ export default function Services() {
             </article>
           </li>
         </ul>
+
+        {/* Indicador do carrossel (telemóvel/tablet) */}
+        <div className="mt-6 flex items-center gap-4 lg:hidden" aria-hidden>
+          <span className="eyebrow tabular-nums text-earth">
+            {String(slideIdx + 1).padStart(2, "0")} / {String(services.items.length).padStart(2, "0")}
+          </span>
+          <span className="relative h-px flex-1 bg-charcoal/15">
+            <span className="absolute inset-y-0 left-0 w-full origin-left bg-earth transition-transform duration-150" style={{ transform: `scaleX(${0.17 + railP * 0.83})` }} />
+          </span>
+          <span className="eyebrow text-charcoal/50">Deslize →</span>
+        </div>
       </div>
     </section>
   );

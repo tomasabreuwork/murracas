@@ -9,24 +9,31 @@ export default function Nav() {
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("#inicio");
-  const progress = useRef<HTMLDivElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
-  // Fundo sólido + esconder ao descer / mostrar ao subir + barra de progresso
+  // Fundo sólido + esconder ao descer / mostrar ao subir.
+  // A direção só muda depois de um deslocamento acumulado (evita "piscar"
+  // com o scroll suave, que avança poucos píxeis por frame).
   useEffect(() => {
     let last = window.scrollY;
+    let anchor = last; // posição onde a direção mudou pela última vez
+    let dir = 0;
     let raf = 0;
     const onScroll = () => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
         const y = window.scrollY;
         setSolid(y > 40);
-        setHidden(y > 600 && y > last + 4);
-        if (y < last - 4) setHidden(false);
+        const d = Math.sign(y - last);
+        if (d !== 0 && d !== dir) {
+          dir = d;
+          anchor = last;
+        }
+        if (y < 200) setHidden(false);
+        else if (dir > 0 && y - anchor > 60) setHidden(true);
+        else if (dir < 0 && anchor - y > 30) setHidden(false);
         last = y;
-        const max = document.documentElement.scrollHeight - window.innerHeight;
-        if (progress.current) progress.current.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
       });
     };
     onScroll();
@@ -88,12 +95,10 @@ export default function Nav() {
     history.replaceState(null, "", href);
   };
 
-  const onDark = !solid && !open;
-
   return (
     <>
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-[transform,background-color,color] duration-700 ease-[var(--ease-out-expo)] ${
+      className={`fixed inset-x-0 top-0 z-50 transition-[translate,background-color,color] duration-500 ease-[var(--ease-out-expo)] ${
         hidden && !open ? "-translate-y-full" : "translate-y-0"
       } ${solid && !open ? "bg-charcoal/92 text-wheat backdrop-blur-md" : "bg-transparent text-wheat"}`}
     >
@@ -142,42 +147,32 @@ export default function Nav() {
         </div>
       </div>
 
-      {/* barra de progresso de leitura */}
-      <div className={`h-px origin-left bg-gold transition-opacity ${onDark ? "opacity-0" : "opacity-100"}`} ref={progress} style={{ transform: "scaleX(0)" }} />
-
     </header>
       {/* Menu ecrã inteiro (móvel / tablet) */}
       <div
         id="menu-movel"
         ref={menuRef}
-        className={`fixed inset-0 z-40 flex flex-col bg-charcoal px-6 pb-10 pt-28 text-wheat transition-[clip-path] duration-700 ease-[var(--ease-in-out-quart)] lg:hidden ${
+        className={`fixed inset-0 z-[45] flex flex-col items-center justify-center bg-charcoal px-6 py-24 text-wheat transition-[clip-path] duration-700 ease-[var(--ease-in-out-quart)] lg:hidden ${
           open ? "[clip-path:inset(0_0_0_0)]" : "pointer-events-none [clip-path:inset(0_0_100%_0)]"
         }`}
         aria-hidden={!open}
         inert={!open}
       >
-        <nav aria-label="Menu móvel" className="flex-1">
-          <ul className="space-y-1">
+        <nav aria-label="Menu móvel">
+          <ul className="space-y-2 text-center">
             {nav.map((item, i) => (
               <li
                 key={item.href}
                 className={`overflow-hidden transition-all duration-700 ease-[var(--ease-out-expo)] ${open ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"}`}
                 style={{ transitionDelay: open ? `${150 + i * 60}ms` : "0ms" }}
               >
-                <a href={item.href} onClick={(e) => go(e, item.href)} className="flex items-baseline gap-4 py-2">
-                  <span className="eyebrow w-6 text-gold">0{i + 1}</span>
+                <a href={item.href} onClick={(e) => go(e, item.href)} className="block py-2">
                   <span className="display text-[clamp(2.6rem,11vw,4.5rem)]">{item.label}</span>
                 </a>
               </li>
             ))}
           </ul>
         </nav>
-        <div className={`transition-opacity delay-500 duration-700 ${open ? "opacity-100" : "opacity-0"}`}>
-          <a href="#contacto" onClick={(e) => go(e, "#contacto")} className="btn btn-gold w-full">
-            Pedir orçamento <span className="arrow">→</span>
-          </a>
-          <p className="eyebrow mt-6 text-center text-wheat/50">{company.tagline}</p>
-        </div>
       </div>
     </>
   );

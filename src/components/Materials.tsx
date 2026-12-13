@@ -3,7 +3,6 @@ import { useEffect, useRef, useState } from "react";
 import { materials } from "@/content/site";
 import { gsap, ScrollTrigger, MOTION_OK } from "@/lib/gsap";
 import type { SteelScene } from "@/lib/steelScene";
-import Chapter from "./Chapter";
 import Picture from "./Picture";
 
 /**
@@ -118,8 +117,7 @@ export default function Materials() {
 
         <div className="relative z-10 mx-auto flex w-full max-w-[1600px] flex-1 flex-col justify-between px-5 pb-8 pt-24 sm:px-8 lg:justify-center lg:px-12 lg:pt-20">
           <div className="max-w-xl">
-            <Chapter n={materials.chapter} label={materials.chapterLabel} tone="light" />
-            <h2 id="materiais-titulo" className="display mt-6 text-[clamp(2.4rem,7.5vw,5.4rem)]">
+            <h2 id="materiais-titulo" className="display text-[clamp(2.4rem,7.5vw,5.4rem)]">
               {materials.title}
             </h2>
           </div>
