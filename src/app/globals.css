@@ -9,7 +9,7 @@
   --color-ink: #1f1b17; /* sombra do charcoal para profundidade */
   --color-paper: #faf0dc; /* wheat clareado, para grandes fundos claros */
 
-  --font-serif: var(--font-display), "Times New Roman", serif;
+  --font-serif: var(--font-display), system-ui, sans-serif;
   --font-sans: var(--font-body), system-ui, sans-serif;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -64,8 +64,13 @@ body {
 .display {
   font-family: var(--font-serif);
   font-weight: 400;
-  letter-spacing: -0.02em;
-  line-height: 0.92;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  font-synthesis: none; /* a letra não tem itálico/negrito: nada de versões "falsas" */
+}
+.display em,
+.display .italic {
+  font-style: normal;
 }
 .eyebrow {
   font-size: 0.72rem;

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Serif, Inter_Tight } from "next/font/google";
+import { Bagel_Fat_One, Inter_Tight } from "next/font/google";
 import "./globals.css";
 import { company } from "@/content/site";
 import { seo, localBusinessJsonLd } from "@/lib/seo";
@@ -8,10 +8,10 @@ import Cursor from "@/components/Cursor";
 import ScrollBar from "@/components/ScrollBar";
 import WhatsAppButton from "@/components/WhatsAppButton";
 
-const display = Instrument_Serif({
-  subsets: ["latin"],
+// Letra dos títulos: Bagel Fat One (Google Fonts, licença OFL — uso comercial livre)
+const display = Bagel_Fat_One({
+  subsets: ["latin", "latin-ext"],
   weight: "400",
-  style: ["normal", "italic"],
   variable: "--font-display",
   display: "swap",
 });

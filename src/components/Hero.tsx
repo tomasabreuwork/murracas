@@ -117,7 +117,7 @@ export default function Hero() {
       </div>
 
       <div className="h-content relative z-10 mx-auto flex w-full max-w-[1600px] flex-1 flex-col items-center justify-center px-5 py-28 text-center sm:px-8">
-        <h1 className="display overflow-hidden pb-[0.06em] text-[clamp(3.6rem,17vw,13rem)] uppercase leading-[0.9] tracking-[0.01em] text-wheat">
+        <h1 className="display overflow-hidden pb-[0.06em] text-[clamp(2.8rem,13.5vw,12rem)] uppercase leading-[0.9] tracking-[0.01em] text-wheat">
           <span className="sr-only">{company.name}</span>
           <span aria-hidden className="flex">
             {company.name.split("").map((c, i) => (

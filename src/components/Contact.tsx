@@ -34,7 +34,7 @@ export default function Contact() {
       <div className="relative mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12">
         <h2
           id="contacto-titulo"
-          className="c-title display max-w-[12ch] bg-gradient-to-r from-wheat to-wheat bg-left bg-no-repeat bg-clip-text text-[clamp(3.2rem,12vw,10rem)] uppercase text-transparent [-webkit-text-stroke:1px_var(--color-gold)] motion-reduce:text-wheat"
+          className="c-title display max-w-[12ch] bg-gradient-to-r from-wheat to-wheat bg-left bg-no-repeat bg-clip-text text-[clamp(2.4rem,10vw,9rem)] uppercase text-transparent [-webkit-text-stroke:1px_var(--color-gold)] motion-reduce:text-wheat"
           style={{ backgroundSize: "100% 100%" }}
         >
           {contact.title}

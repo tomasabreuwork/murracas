@@ -96,8 +96,8 @@ export default function Portfolio() {
           </div>
 
           {/* Filtros — deslizam na horizontal em ecrãs pequenos */}
-          <div role="group" aria-label="Filtrar trabalhos por categoria" className="-mx-5 overflow-x-auto px-5 [scrollbar-width:none] sm:mx-0 sm:px-0">
-            <div className="flex w-max gap-2">
+          <div role="group" aria-label="Filtrar trabalhos por categoria" className="-mx-5 overflow-x-auto px-5 [scrollbar-width:none] sm:mx-0 sm:px-0 lg:max-w-[48%] lg:overflow-visible">
+            <div className="flex w-max gap-2 lg:w-auto lg:flex-wrap lg:justify-end">
               {portfolio.categories.map((c) => (
                 <button
                   key={c.id}

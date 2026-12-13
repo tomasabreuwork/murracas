@@ -6,3 +6,5 @@ next-env.d.ts
 .DS_Store
 .env*
 /video.mp4
+/teste-letras/
+/*.zip

@@ -4,6 +4,7 @@ Site institucional da MURRAÇAS (serralharia, soldadura, ferro e inox).
 Next.js 16 + TypeScript + Tailwind CSS 4, exportado como site estático (GitHub Pages).
 
 - **Animações:** GSAP (ScrollTrigger, SplitText, Flip) + Lenis (scroll suave só em desktop)
+- **Letras:** títulos em Bagel Fat One (Google Fonts, OFL — uso comercial livre); texto em Inter Tight.
 - **3D:** Three.js, carregado apenas quando a secção "Matéria-prima" se aproxima do ecrã
 - **Live:** https://tomasabreuwork.github.io/murracas/
 
