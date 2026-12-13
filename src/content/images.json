@@ -1,0 +1,211 @@
+{
+  "armazem-estrutura": {
+    "width": 2400,
+    "height": 1600,
+    "widths": [
+      480,
+      828,
+      1280,
+      1920
+    ],
+    "blur": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAADQAQCdASoQAAsAA4BaJZwAAudR2R9v4AD++RAiECarqjb4wyAkJjcBGS2bkBZSIe8AeuyAAAA="
+  },
+  "corrimao-curvo": {
+    "width": 2400,
+    "height": 3600,
+    "widths": [
+      480,
+      828,
+      1280,
+      1920
+    ],
+    "blur": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAAAQBACdASoQABgAPu1iqU2ppaOiMAgBMB2JZQAAXKOnX4E5/JuN5usqgAD+6TdsIs5KamY6S8ENPbcAxSzad6xKjnqaihWANJN/MUfqE58Wh6dxTs4JE392VdJXOGgPfhON+i0Uqsa/bMdknqBYAA=="
+  },
+  "corrimao-inox": {
+    "width": 2400,
+    "height": 1600,
+    "widths": [
+      480,
+      828,
+      1280,
+      1920
+    ],
+    "blur": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADwAQCdASoQAAsAA4BaJZACdAEHRnNa2AAA/vBA2YV7vI3jFXclGzDoYavJfttA0fLgqDU/t9gyrDHkuKjXDvlaabKBrEAA"
+  },
+  "corte-perfil-aco": {
+    "width": 2400,
+    "height": 1600,
+    "widths": [
+      480,
+      828,
+      1280,
+      1920
+    ],
+    "blur": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAAAQAgCdASoQAAsAA4BaJYwCw+BAAXE3EuwAAP7a1RJxhW4aK5zgFl5CEtLYyh8vFarakAcNpJ03IlVOYhyobZNCupe44AAA"
+  },
+  "escada-metalica": {
+    "width": 2400,
+    "height": 3558,
+    "widths": [
+      480,
+      828,
+      1280,
+      1920
+    ],
+    "blur": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAQBACdASoQABgAPu1iqU2ppaQiMAgBMB2JaQAD4/ILUwV8mJecpyWGRAD+jxYSU4rBbItVLs6EFW2viPl/nRBpKCA1pN1SQIrjsvq4NOd5Vb9zvZWmkriyUnTnMoGF2mxjZkB6jgA="
+  },
+  "escada-quadrada": {
+    "width": 2400,
+    "height": 1600,
+    "widths": [
+      480,
+      828,
+      1280,
+      1920
+    ],
+    "blur": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAAAQAgCdASoQAAsAA4BaJZQCdADw7CLFpP4AAPa0zx6cWjZ7QAzVA9YJaoDJf44VA943Ov47fJuXjq4RoDhekKC3fkIAAA=="
+  },
+  "estrutura-inox-soldadura": {
+    "width": 2400,
+    "height": 1600,
+    "widths": [
+      480,
+      828,
+      1280,
+      1920
+    ],
+    "blur": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAACQAQCdASoQAAsAA4BaJZwCw7BVvgAA/sHk0i5DMhnM73Qs0KXv1RebHvDcL3P1Gso9lmuOZvs1j9tf2vqBuOp2gvaufwyubYVzTr1oAAA="
+  },
+  "forja-ferro-incandescente": {
+    "width": 2400,
+    "height": 1600,
+    "widths": [
+      480,
+      828,
+      1280,
+      1920
+    ],
+    "blur": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAAAQAgCdASoQAAsAA4BaJZACdAEfbldpz9YAAP7xtDCtHDt37OODUDRYPu2wEOYPvsBND8g3WasPYTgGAwbgAfzvJbABwxbXwAAAAA=="
+  },
+  "grelha-metalica": {
+    "width": 2400,
+    "height": 1600,
+    "widths": [
+      480,
+      828,
+      1280,
+      1920
+    ],
+    "blur": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAAAwAgCdASoQAAsAA4BaJbACdH8AE6VwwDNWAAD+73rRDye/IDGeRrZRNX3uyfhq124O0a+repQJktHpDwlugvUrqQeNlaE1+g2SQ2bqLPtzBq/OMJpzioSne5TW2wAA"
+  },
+  "guarda-inox": {
+    "width": 2400,
+    "height": 3600,
+    "widths": [
+      480,
+      828,
+      1280,
+      1920
+    ],
+    "blur": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAACwAwCdASoQABgAPu1iqU2ppaOiMAgBMB2JZQAAVDoxfiexWUpWWAD+W4192bcCGL5TU26Hpn+FrTXUT8P5/LAoi0pRtoETvxpO7cN+ai0tY6j8r+Ei60RNejQKs7ET7+kvqFDcUjiH3XQbgLTzTaec3o2+qrg56GyAAA=="
+  },
+  "maquinacao-tubo": {
+    "width": 2304,
+    "height": 4096,
+    "widths": [
+      480,
+      828,
+      1280,
+      1920
+    ],
+    "blur": "data:image/webp;base64,UklGRtIAAABXRUJQVlA4IMYAAACwBACdASoQABwAPu1iqk4ppaQiMAgBMB2JQBYheAhwNqAhme0sj4nxhH1PMwsIAP7s4JMxkbEXSVWbWVvBjIFCl4N1CfzXVruKwCuqSdywZbPvT+zilZOVR5xUYYgtLMVmBelKmGiOh9lieSN2YPVLgF++aa/b2N3bGI60U+pP8+sen5mzUKL73hH8s3i94VkL8fRHHqeCSDE9K6xhFIz0ndeRXHLUE65fB6XEWAygjJb9afDbD/gXvdXP8b+2npTISybAAAA="
+  },
+  "perfil-medida": {
+    "width": 2400,
+    "height": 3600,
+    "widths": [
+      480,
+      828,
+      1280,
+      1920
+    ],
+    "blur": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAAAQBACdASoQABgAPu1iqU2ppaOiMAgBMB2JZgCdMoAC/xXoO8QQyb+jwAD+TulOAhpwOFxwmci8+D0V7O4EX/EiaXdfeIuOooMDoFc8V5G+tpivEjIbY2jzHN0HTdbbfp7F+C/NPYdtUFeYmPtCkAlVOAAAAA=="
+  },
+  "rebarbadora-faiscas": {
+    "width": 2400,
+    "height": 3600,
+    "widths": [
+      480,
+      828,
+      1280,
+      1920
+    ],
+    "blur": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAADwAwCdASoQABgAPu1krU6ppaSiMAgBMB2JZQAAW+vylRSqOwJ+xeqAAP70Ii5GHJg3IGSnSBlOmB11+kOyuh1ZjZby7sAQ1+NDt3TwH28rjVAucldGupNnhkbz2wEWTFDMlkL9azAj8AJ5AuZvyzCr0QKfnkWmZf8py2MNNCCmH9vazujVIAAA"
+  },
+  "soldador-dourado": {
+    "width": 2252,
+    "height": 4000,
+    "widths": [
+      480,
+      828,
+      1280,
+      1920
+    ],
+    "blur": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAADwAwCdASoQABwAPu1iqU2ppaOiMAgBMB2JagCsACHH8TogQVmKY7oAAP7uw9Bb690RkWAhDURKYlBQUHje6ABu/hoUgQKJYvudC9WTKX6rIO9PQv4aSuBmP38b0NdaGLiQLUR0KlDstuivfTCEsuleArdWNUGJbboNcjAAAAA="
+  },
+  "soldador-faiscas": {
+    "width": 2400,
+    "height": 1350,
+    "widths": [
+      480,
+      828,
+      1280,
+      1920
+    ],
+    "blur": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADwAQCdASoQAAkAA4BaJQBOgB0/xZ3nHwAA/vQvnpUv19izbOf+HIJp8JWmMnXzFBTvJ0miJEc8zX+CHafc0M0BVdSKOZiyxeAAAA=="
+  },
+  "soldador-mascara": {
+    "width": 2333,
+    "height": 3500,
+    "widths": [
+      480,
+      828,
+      1280,
+      1920
+    ],
+    "blur": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAADQAwCdASoQABgAPu1iqU2ppaOiMAgBMB2JZwAAW+/fM4QL/nWjg7AA/vDQ8p42w2BgtGE4NJp4CoQfNNQRplj9BlgFgg+tfZyflKOwqix+j6iWbplm6YjtCRBBeWVB4kfS+pF4wLEG7V+8MPz3bqwAAAA="
+  },
+  "soldador-oficina": {
+    "width": 2252,
+    "height": 4000,
+    "widths": [
+      480,
+      828,
+      1280,
+      1920
+    ],
+    "blur": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAABQBACdASoQABwAPu1iqU2ppaOiMAgBMB2JZAC2yCICq7AQQr1MJrldjDFYAP70Ko3lMH8vfFRWdDEnvVRHT73cvX3qAusYerpW860oj9eVDfrnxZ4ROFqcrD8OlAbWdyfFuiIvb4IBHxlPgZ9bg7FBZ/D0SJFiJX5JmedsZnrgHNYYPX795Py/JnG88yH+krCx3a6gAAA="
+  },
+  "soldadura-arco": {
+    "width": 2400,
+    "height": 3201,
+    "widths": [
+      480,
+      828,
+      1280,
+      1920
+    ],
+    "blur": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAACwAwCdASoQABUAPu1iqU2ppaOiMAgBMB2JbACw83gAKsvMPlNoAADyoLfejBgk3dncig0fe3vx+u01sGUTXosSKGV4Bp5JieTXBKm/A8V1cf2jyePI1L4YzT//DkDH9ACcTWqwAaNz4qR3YsO/rgtbZy/sWdroZFW9HB1FQ9b2z5qtSwBKI7LkP/wd8+vxrweUoAAA"
+  },
+  "soldadura-chapa": {
+    "width": 2400,
+    "height": 1601,
+    "widths": [
+      480,
+      828,
+      1280,
+      1920
+    ],
+    "blur": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAABwAgCdASoQAAsAA4BaJYgCdAYwTmpcvc9LpJ+4AP75GGtel25Y0k2ngEJHZVi+RWl4hwY0jSre+ulZN+fMbC6VN+jMrHR1P5VXS/vdr4Nz8fBinvHuo+HGxreD4HBQ+ystC2Jemw0uQAAA"
+  }
+}

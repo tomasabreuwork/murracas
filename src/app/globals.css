@@ -1,0 +1,292 @@
+@import "tailwindcss";
+
+@theme {
+  --color-wheat: #f5deb3;
+  --color-sand: #e9cda3;
+  --color-gold: #c9a66b;
+  --color-earth: #8a6a3f;
+  --color-charcoal: #2f2a24;
+  --color-ink: #1f1b17; /* sombra do charcoal para profundidade */
+  --color-paper: #faf0dc; /* wheat clareado, para grandes fundos claros */
+
+  --font-serif: var(--font-display), "Times New Roman", serif;
+  --font-sans: var(--font-body), system-ui, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+
+  --breakpoint-xs: 380px;
+}
+
+/* ---------- Base ---------- */
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 5rem;
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.lenis) {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-charcoal);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11";
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-charcoal);
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+@layer components {
+/* ---------- Tipografia ---------- */
+.display {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 0.92;
+}
+.eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* Grão fotográfico subtil (SVG inline, sem pedido de rede) */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.09;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Tratamento de cor quente para unificar fotografias de origens diferentes */
+.warm-grade {
+  filter: sepia(0.28) saturate(0.82) contrast(1.04);
+}
+
+/* ---------- Revelações (só quando há movimento e JS) ---------- */
+.motion-ok [data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+}
+.motion-ok [data-reveal="fade"] {
+  transform: none;
+}
+.motion-ok [data-split] {
+  visibility: hidden;
+}
+
+/* ---------- Botões ---------- */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 3.25rem;
+  padding: 0 1.6rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  overflow: hidden;
+  isolation: isolate;
+  transition: color 0.5s var(--ease-out-expo), border-color 0.5s, transform 0.4s var(--ease-out-expo);
+  -webkit-tap-highlight-color: transparent;
+}
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  transform: translateY(101%);
+  transition: transform 0.55s var(--ease-out-expo);
+}
+.btn:active {
+  transform: scale(0.97);
+}
+@media (hover: hover) {
+  .btn:hover::before {
+    transform: translateY(0);
+  }
+}
+.btn-gold {
+  background: var(--color-gold);
+  color: var(--color-charcoal);
+}
+.btn-gold::before {
+  background: var(--color-wheat);
+}
+.btn-ghost-light {
+  border: 1px solid color-mix(in srgb, var(--color-wheat) 45%, transparent);
+  color: var(--color-wheat);
+}
+.btn-ghost-light::before {
+  background: var(--color-wheat);
+}
+@media (hover: hover) {
+  .btn-ghost-light:hover {
+    color: var(--color-charcoal);
+    border-color: var(--color-wheat);
+  }
+}
+.btn-dark {
+  background: var(--color-charcoal);
+  color: var(--color-wheat);
+}
+.btn-dark::before {
+  background: var(--color-earth);
+}
+.btn .arrow {
+  transition: transform 0.5s var(--ease-out-expo);
+}
+@media (hover: hover) {
+  .btn:hover .arrow {
+    transform: translateX(4px);
+  }
+}
+
+/* Link com sublinhado animado */
+.link-line {
+  background: linear-gradient(currentColor, currentColor) no-repeat 100% 100% / 0 1px;
+  transition: background-size 0.5s var(--ease-out-expo);
+}
+@media (hover: hover) {
+  .link-line:hover {
+    background-position: 0 100%;
+    background-size: 100% 1px;
+  }
+}
+
+/* Marcas de esquadria — remetem para desenho técnico */
+.crop-marks {
+  --c: var(--color-gold);
+  --s: 14px;
+  background:
+    linear-gradient(var(--c), var(--c)) top left / var(--s) 1px,
+    linear-gradient(var(--c), var(--c)) top left / 1px var(--s),
+    linear-gradient(var(--c), var(--c)) top right / var(--s) 1px,
+    linear-gradient(var(--c), var(--c)) top right / 1px var(--s),
+    linear-gradient(var(--c), var(--c)) bottom left / var(--s) 1px,
+    linear-gradient(var(--c), var(--c)) bottom left / 1px var(--s),
+    linear-gradient(var(--c), var(--c)) bottom right / var(--s) 1px,
+    linear-gradient(var(--c), var(--c)) bottom right / 1px var(--s);
+  background-repeat: no-repeat;
+}
+
+/* Campos do formulário */
+.field {
+  width: 100%;
+  min-height: 3.25rem;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-wheat) 28%, transparent);
+  color: var(--color-wheat);
+  font-size: 1rem; /* ≥16px evita zoom automático no iOS */
+  padding: 0.9rem 0 0.6rem;
+  border-radius: 0;
+  transition: border-color 0.3s;
+}
+.field:focus {
+  outline: none;
+  border-bottom-color: var(--color-gold);
+}
+.field:focus-visible {
+  outline: none;
+}
+.field[aria-invalid="true"] {
+  border-bottom-color: #d9a38a;
+}
+.field::placeholder {
+  color: color-mix(in srgb, var(--color-wheat) 38%, transparent);
+}
+select.field {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23C9A66B' stroke-width='1.5'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.25rem center;
+}
+select.field option {
+  background: var(--color-charcoal);
+  color: var(--color-wheat);
+}
+
+}
+
+/* Barra de scroll discreta */
+@media (pointer: fine) {
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-charcoal);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-earth);
+    border-radius: 10px;
+    border: 2px solid var(--color-charcoal);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes scroll-cue {
+  0% { transform: translateY(-100%); }
+  60%, 100% { transform: translateY(100%); }
+}
+
+/* Estado inicial do hero antes da animação de entrada */
+.motion-ok .h-line > span {
+  transform: translateY(110%);
+}
+.motion-ok .h-fade {
+  opacity: 0;
+}
+
+@keyframes lb-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes lb-img {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+dialog::backdrop {
+  background: rgb(31 27 23 / 0.85);
+}
