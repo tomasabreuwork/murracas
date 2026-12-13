@@ -5,6 +5,7 @@ import { gsap, MOTION_OK } from "@/lib/gsap";
 import Picture from "./Picture";
 import Sparks from "./Sparks";
 import { scrollToTarget } from "./MotionProvider";
+import { onIntroDone } from "./Loader";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
@@ -42,9 +43,11 @@ export default function Hero() {
   useEffect(() => {
     const el = root.current!;
     const mm = gsap.matchMedia();
+    let off = () => {};
     mm.add(MOTION_OK, () => {
       // 1) o nome surge letra a letra; 2) ~2 s depois, a frase
-      const tl = gsap.timeline();
+      const tl = gsap.timeline({ paused: true });
+      off = onIntroDone(() => tl.play());
       tl.fromTo(el.querySelector(".h-media"), { scale: 1.18 }, { scale: 1.05, duration: 2.6, ease: "expo.out" }, 0)
         .to(el.querySelectorAll(".h-char"), { y: 0, duration: 1.3, stagger: 0.06 }, 0.15)
         .fromTo(el.querySelector(".h-rule"), { scaleX: 0 }, { scaleX: 1, duration: 1.2, ease: "expo.inOut" }, 0.9)
@@ -64,7 +67,10 @@ export default function Hero() {
         scrollTrigger: { trigger: el, start: "top top", end: "bottom top", scrub: true },
       });
     });
-    return () => mm.revert();
+    return () => {
+      off();
+      mm.revert();
+    };
   }, []);
 
   const [before, after] = hero.phrase.split(hero.italicWord);
