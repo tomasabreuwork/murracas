@@ -132,7 +132,6 @@ export default function Portfolio() {
                 <button
                   type="button"
                   onClick={() => setOpen(index)}
-                  data-cursor="Ver"
                   className="group relative block h-full w-full overflow-hidden bg-ink text-left"
                   aria-label={`Ampliar: ${it.title}`}
                 >
