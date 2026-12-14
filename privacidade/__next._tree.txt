@@ -1,0 +1,7 @@
+:HL["/murracas/_next/static/chunks/1jyt-snt0_qix.css","style"]
+:HL["/murracas/_next/static/media/4a0b7dd978568ff2-s.p.3fofz6dws3mg0.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/murracas/_next/static/media/aaa1d1afd54e1025-s.p.1xow7_-jlz21z.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/murracas/_next/static/media/ed6b9066eb2e8395-s.p.15j5bg11rx80g.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"privacidade","h":64,"c":"$Q2"}]]
+0:{"b":"zNQg-f8tmKWf4wT7ySte-","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
