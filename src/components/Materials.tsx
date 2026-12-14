@@ -99,9 +99,9 @@ export default function Materials() {
     <section
       ref={root}
       aria-labelledby="materiais-titulo"
-      className="relative h-[280vh] bg-paper motion-reduce:h-auto lg:h-[320vh]"
+      className="relative h-[280vh] bg-[linear-gradient(to_bottom,var(--color-paper)_100lvh,var(--color-charcoal)_100lvh)] motion-reduce:h-auto lg:h-[320vh]"
     >
-      <div className="m-stage grain sticky top-0 flex h-[100svh] flex-col overflow-hidden bg-charcoal text-wheat motion-reduce:relative motion-reduce:h-auto motion-reduce:min-h-[100svh]">
+      <div className="m-stage grain sticky top-0 flex h-[100vh] h-lvh flex-col overflow-hidden bg-charcoal text-wheat motion-reduce:relative motion-reduce:h-auto motion-reduce:min-h-[100svh]">
         {/* Canvas 3D */}
         <div className="absolute inset-0 lg:left-[30%]">
           <canvas
@@ -115,7 +115,7 @@ export default function Materials() {
         </div>
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_65%_55%,transparent_20%,var(--color-charcoal)_75%)]" />
 
-        <div className="relative z-10 mx-auto flex w-full max-w-[1600px] flex-1 flex-col justify-between px-5 pb-24 pt-24 sm:px-8 lg:justify-center lg:pb-8 lg:px-12 lg:pt-20">
+        <div className="relative z-10 mx-auto flex h-[100svh] w-full max-w-[1600px] flex-none flex-col justify-between px-5 pb-24 pt-24 sm:px-8 lg:justify-center lg:pb-8 lg:px-12 lg:pt-20">
           <div className="max-w-xl">
             <h2 id="materiais-titulo" className="display text-[clamp(2.4rem,7.5vw,5.4rem)]">
               {materials.title}

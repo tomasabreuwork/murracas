@@ -10,24 +10,23 @@ export default function Intro() {
   useEffect(() => {
     const mm = gsap.matchMedia();
     mm.add(MOTION_OK, () => {
-      // cada imagem desloca-se a uma velocidade diferente (profundidade)
-      root.current!.querySelectorAll<HTMLElement>("[data-speed]").forEach((el) => {
-        gsap.fromTo(
-          el,
-          { yPercent: Number(el.dataset.speed) * 1 },
-          {
-            yPercent: Number(el.dataset.speed) * -1,
-            ease: "none",
-            scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true },
-          },
-        );
+      const figs = root.current!.querySelectorAll<HTMLElement>(".i-reveal");
+      // revelação rápida: a "cortina" abre de baixo e a foto assenta (zoom-out suave)
+      figs.forEach((el, i) => {
+        const img = el.querySelector("img");
+        const tl = gsap.timeline({
+          scrollTrigger: { trigger: el, start: "top 95%", once: true },
+          delay: (i % 2) * 0.08,
+        });
+        tl.fromTo(el, { clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0% 0 0 0)", duration: 0.9, ease: "power3.out" });
+        if (img) tl.fromTo(img, { scale: 1.3 }, { scale: 1.12, duration: 1.2, ease: "power3.out" }, 0);
       });
-      // revelação das imagens por "cortina"
-      root.current!.querySelectorAll<HTMLElement>(".i-reveal").forEach((el) => {
+      // parallax subtil dentro da moldura (a moldura não se mexe)
+      root.current!.querySelectorAll<HTMLElement>("[data-parallax]").forEach((el) => {
         gsap.fromTo(
           el,
-          { clipPath: "inset(100% 0 0 0)" },
-          { clipPath: "inset(0% 0 0 0)", duration: 1.6, ease: "expo.inOut", scrollTrigger: { trigger: el, start: "top 85%", once: true } },
+          { yPercent: -4 },
+          { yPercent: 4, ease: "none", scrollTrigger: { trigger: el.parentElement, start: "top bottom", end: "bottom top", scrub: true } },
         );
       });
     });
@@ -62,26 +61,29 @@ export default function Intro() {
           </dl>
         </div>
 
-        {/* Composição assimétrica */}
-        <div className="relative h-[34rem] sm:h-[44rem] lg:col-span-6 lg:h-auto lg:min-h-[48rem]">
-          <figure data-speed="6" className="absolute left-0 top-0 w-[62%] sm:w-[58%]">
-            <div className="i-reveal aspect-[3/4] overflow-hidden">
-              <Picture name={intro.images[0].image} alt={intro.images[0].alt} sizes="(min-width:1024px) 28vw, 60vw" imgClassName="warm-grade h-full w-full object-cover" />
-            </div>
-          </figure>
-          <figure data-speed="14" className="absolute bottom-6 right-0 w-[56%] sm:w-[50%] lg:bottom-0">
-            <div className="i-reveal aspect-[4/5] overflow-hidden">
-              <Picture name={intro.images[1].image} alt={intro.images[1].alt} sizes="(min-width:1024px) 24vw, 55vw" imgClassName="warm-grade h-full w-full object-cover" />
-            </div>
-          </figure>
-          <figure data-speed="22" className="absolute bottom-[38%] right-[8%] hidden w-[28%] sm:block lg:bottom-[52%]">
-            <div className="i-reveal crop-marks aspect-square overflow-hidden p-2">
-              <Picture name={intro.images[2].image} alt={intro.images[2].alt} sizes="14vw" imgClassName="h-full w-full object-cover grayscale-[0.4]" />
-            </div>
-          </figure>
-          <p className="absolute -bottom-2 left-0 text-[0.65rem] uppercase tracking-[0.2em] text-charcoal/45 lg:bottom-auto lg:left-auto lg:right-0 lg:top-0">
-            Imagens ilustrativas
-          </p>
+        {/* Galeria: uma foto principal e duas de apoio, sem sobreposições */}
+        <div className="lg:col-span-6">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:gap-5">
+            {intro.images.map((img, i) => (
+              <figure
+                key={img.image}
+                className={`i-reveal relative overflow-hidden bg-charcoal/10 ${
+                  i === 0 ? "col-span-2 aspect-[4/3] lg:aspect-[5/4]" : "aspect-[4/5]"
+                }`}
+              >
+                <div data-parallax className="h-full w-full">
+                  <Picture
+                    name={img.image}
+                    alt={img.alt}
+                    sizes={i === 0 ? "(min-width:1024px) 46vw, 92vw" : "(min-width:1024px) 23vw, 46vw"}
+                    className="block h-full w-full"
+                    imgClassName="warm-grade h-full w-full object-cover"
+                  />
+                </div>
+              </figure>
+            ))}
+          </div>
+          <p className="mt-4 text-[0.65rem] uppercase tracking-[0.2em] text-charcoal/45">Imagens ilustrativas</p>
         </div>
       </div>
     </section>
